@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.serration.name",
+  "tooltip": "torid.attachment.serration.desc",
+  "display": "torid:serration_display",
+  "data": "torid:serration_data",
+  "type": "stock",
+  "sort": 1
+}

@@ -1,0 +1,9 @@
+{
+  "weight": 0,
+  "rpm": {
+    "percent": 0.9
+  },
+  "damage": {
+    "percent": -0.15
+  }
+}

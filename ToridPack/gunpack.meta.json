@@ -1,0 +1,6 @@
+{
+  "namespace": "torid",
+  "dependencies": {
+    "tacz": "[1.2.0-hotfix,1.3)"
+  }
+}

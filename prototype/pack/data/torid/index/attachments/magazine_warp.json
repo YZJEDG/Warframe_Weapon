@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.magazine_warp.name",
+  "tooltip": "torid.attachment.magazine_warp.desc",
+  "display": "torid:magazine_warp_display",
+  "data": "torid:magazine_warp_data",
+  "type": "extended_mag",
+  "sort": 6
+}

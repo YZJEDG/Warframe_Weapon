@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "minecraft:slime_ball"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:spider_eye"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:glowstone_dust"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "id": "torid:infested_spore",
+    "count": 256
+  }
+}

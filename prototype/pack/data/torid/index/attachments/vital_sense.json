@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.vital_sense.name",
+  "tooltip": "torid.attachment.vital_sense.desc",
+  "display": "torid:vital_sense_display",
+  "data": "torid:vital_sense_data",
+  "type": "scope",
+  "sort": 5
+}

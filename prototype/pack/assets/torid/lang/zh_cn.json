@@ -1,0 +1,15 @@
+{
+  "torid.ammo.infested_spore.name": "异化孢子",
+  "torid.attachment.serration.name": "膛线",
+  "torid.attachment.serration.desc": "基础伤害 +165%%",
+  "torid.attachment.split_chamber.name": "分裂膛室",
+  "torid.attachment.split_chamber.desc": "多重射击 +90%%",
+  "torid.attachment.vile_acceleration.name": "卑劣加速",
+  "torid.attachment.vile_acceleration.desc": "射速 +90%%，伤害 -15%%",
+  "torid.attachment.shred.name": "撕裂",
+  "torid.attachment.shred.desc": "射速 +30%%，实体穿透 +2",
+  "torid.attachment.vital_sense.name": "致命一击",
+  "torid.attachment.vital_sense.desc": "爆头倍率 +100%%",
+  "torid.attachment.magazine_warp.name": "弹匣增幅",
+  "torid.attachment.magazine_warp.desc": "弹药容量 +50%%（向下取整）"
+}

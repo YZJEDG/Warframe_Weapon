@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.shred.name",
+  "tooltip": "torid.attachment.shred.desc",
+  "display": "torid:shred_display",
+  "data": "torid:shred_data",
+  "type": "laser",
+  "sort": 4
+}

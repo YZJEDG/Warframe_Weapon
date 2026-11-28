@@ -1,0 +1,22 @@
+{
+  "grenade_fire": {
+    "subtitle": "subtitles.torid_prototype.grenade_fire",
+    "sounds": [{"name": "torid_prototype:grenade_fire", "attenuation_distance": 32}]
+  },
+  "incarnon_enter": {
+    "subtitle": "subtitles.torid_prototype.incarnon_enter",
+    "sounds": [{"name": "torid_prototype:incarnon_enter", "attenuation_distance": 32}]
+  },
+  "incarnon_exit": {
+    "subtitle": "subtitles.torid_prototype.incarnon_exit",
+    "sounds": [{"name": "torid_prototype:incarnon_exit", "attenuation_distance": 32}]
+  },
+  "beam_start": {
+    "subtitle": "subtitles.torid_prototype.beam_start",
+    "sounds": [{"name": "torid_prototype:beam_start", "attenuation_distance": 32}]
+  },
+  "beam_loop": {
+    "subtitle": "subtitles.torid_prototype.beam_loop",
+    "sounds": [{"name": "torid_prototype:beam_loop", "attenuation_distance": 32}]
+  }
+}

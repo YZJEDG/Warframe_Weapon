@@ -1,0 +1,29 @@
+{
+  "model": "torid:gun/torid_incarnon_geo",
+  "texture": "torid:gun/uv/torid_incarnon",
+  "slot": "torid:gun/slot/torid_incarnon",
+  "hud": "torid:gun/slot/torid_incarnon",
+  "model_fov": 70,
+  "zoom_model_fov": 68,
+  "iron_zoom": 1.1,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.48,
+        0.48,
+        0.48
+      ],
+      "ground": [
+        0.42,
+        0.42,
+        0.42
+      ],
+      "fixed": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "player_animator_3rd": "tacz:rifle_default.player_animation"
+}

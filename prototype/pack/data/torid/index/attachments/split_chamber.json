@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.split_chamber.name",
+  "tooltip": "torid.attachment.split_chamber.desc",
+  "display": "torid:split_chamber_display",
+  "data": "torid:split_chamber_data",
+  "type": "muzzle",
+  "sort": 2
+}

@@ -1,0 +1,15 @@
+{
+  "torid.ammo.infested_spore.name": "Infested Spore",
+  "torid.attachment.serration.name": "Serration",
+  "torid.attachment.serration.desc": "Base damage +165%%",
+  "torid.attachment.split_chamber.name": "Split Chamber",
+  "torid.attachment.split_chamber.desc": "Multishot +90%%",
+  "torid.attachment.vile_acceleration.name": "Vile Acceleration",
+  "torid.attachment.vile_acceleration.desc": "Fire rate +90%%, damage -15%%",
+  "torid.attachment.shred.name": "Shred",
+  "torid.attachment.shred.desc": "Fire rate +30%%, entity pierce +2",
+  "torid.attachment.vital_sense.name": "Vital Sense",
+  "torid.attachment.vital_sense.desc": "Headshot multiplier +100%%",
+  "torid.attachment.magazine_warp.name": "Magazine Warp",
+  "torid.attachment.magazine_warp.desc": "Magazine capacity +50%% (rounded down)"
+}

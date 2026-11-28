@@ -1,0 +1,9 @@
+{
+  "weight": 0,
+  "rpm": {
+    "percent": 0.3
+  },
+  "pierce": {
+    "addend": 2
+  }
+}
