@@ -31,6 +31,7 @@ public final class ToridBeamRenderer {
     private static final long LOCAL_BEAM_TIMEOUT_NANOS = 625_000_000L;
     private static final Map<Integer, Pulse> PULSES = new HashMap<>();
     private static final Map<Integer, Muzzle> MUZZLES = new HashMap<>();
+    private static final Map<Integer, Muzzle> BOAR_MUZZLES = new HashMap<>();
     private static final BufferBuilder BUFFER = new BufferBuilder(1536);
     private static ClientLevel activeLevel;
 
@@ -43,7 +44,8 @@ public final class ToridBeamRenderer {
     }
 
     public static void capture(BedrockGunModel model, PoseStack pose, ItemStack stack, ItemDisplayContext context) {
-        if (!ToridPrototype.isTorid(stack)) {
+        boolean boar = BoarPrototype.isBoar(stack);
+        if (!boar && !ToridPrototype.isTorid(stack)) {
             return;
         }
         Minecraft game = Minecraft.m_91087_();
@@ -62,23 +64,32 @@ public final class ToridBeamRenderer {
             path.forEach(part -> part.translateAndRotateAndScale(pose));
             Vector3f position = pose.m_85850_().m_252922_().getTranslation(new Vector3f());
             float projection = RenderSystem.getProjectionMatrix().m00();
-            MUZZLES.put(shooter.m_19879_(), new Muzzle(new Vec3(position), projection, System.nanoTime()));
+            (boar ? BOAR_MUZZLES : MUZZLES).put(shooter.m_19879_(), new Muzzle(new Vec3(position), projection, System.nanoTime()));
         } finally {
             pose.m_85849_(); // popPose
         }
     }
 
     public static void captureThirdPerson(LivingEntity shooter, Matrix4f pose) {
-        if (!ToridPrototype.isTorid(shooter.m_21205_())) {
+        ItemStack stack = shooter.m_21205_();
+        boolean boar = BoarPrototype.isBoar(stack);
+        if (!boar && !ToridPrototype.isTorid(stack)) {
             return;
         }
         syncLevel(Minecraft.m_91087_().f_91073_);
-        MUZZLES.put(shooter.m_19879_(), new Muzzle(
+        (boar ? BOAR_MUZZLES : MUZZLES).put(shooter.m_19879_(), new Muzzle(
                 new Vec3(pose.m30(), pose.m31(), pose.m32()), 0, System.nanoTime()));
     }
 
     public static Vec3 launchMuzzle(int shooter, PoseStack worldPose) {
-        Muzzle muzzle = MUZZLES.get(shooter);
+        return launchMuzzle(MUZZLES.get(shooter), worldPose);
+    }
+
+    static Vec3 boarMuzzle(int shooter, PoseStack worldPose) {
+        return launchMuzzle(BOAR_MUZZLES.get(shooter), worldPose);
+    }
+
+    private static Vec3 launchMuzzle(Muzzle muzzle, PoseStack worldPose) {
         if (muzzle == null || System.nanoTime() - muzzle.time() >= VISIBLE_NANOS) {
             return null;
         }
@@ -116,6 +127,7 @@ public final class ToridBeamRenderer {
         PULSES.values().removeIf(pulse -> time - pulse.time() >= (localView && pulse.packet().shooter() == localId
                 ? LOCAL_BEAM_TIMEOUT_NANOS : VISIBLE_NANOS));
         MUZZLES.values().removeIf(muzzle -> time - muzzle.time() >= VISIBLE_NANOS);
+        BOAR_MUZZLES.values().removeIf(muzzle -> time - muzzle.time() >= VISIBLE_NANOS);
         if (PULSES.isEmpty()) {
             return;
         }
@@ -211,6 +223,7 @@ public final class ToridBeamRenderer {
         if (activeLevel != level) {
             PULSES.clear();
             MUZZLES.clear();
+            BOAR_MUZZLES.clear();
             activeLevel = level;
         }
     }

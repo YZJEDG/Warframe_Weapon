@@ -1,0 +1,70 @@
+{
+  "model": "torid:gun/boar_incarnon_geo",
+  "texture": "torid:gun/uv/boar_incarnon",
+  "slot": "torid:gun/slot/boar_incarnon",
+  "hud": "torid:gun/hud/boar_incarnon",
+  "animation": "torid:boar_forms",
+  "state_machine": "torid:boar_forms",
+  "use_default_animation": "rifle",
+  "model_fov": 70,
+  "zoom_model_fov": 64,
+  "iron_zoom": 1.15,
+  "shell": {
+    "initial_velocity": [
+      -4.5,
+      2.0,
+      -0.5
+    ],
+    "random_velocity": [
+      1.0,
+      0.6,
+      0.4
+    ],
+    "acceleration": [
+      0.0,
+      -10.0,
+      0.0
+    ],
+    "angular_velocity": [
+      360,
+      -720,
+      90
+    ],
+    "living_time": 1.0
+  },
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.46,
+        0.46,
+        0.46
+      ],
+      "ground": [
+        0.42,
+        0.42,
+        0.42
+      ],
+      "fixed": [
+        0.28,
+        0.28,
+        0.28
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.9
+  },
+  "sounds": {
+    "shoot": "torid_prototype:boar_fire",
+    "shoot_3p": "torid_prototype:boar_fire",
+    "reload_empty": "torid_prototype:boar_reload",
+    "reload_tactical": "torid_prototype:boar_reload",
+    "dry_fire": "tacz:dry_fire",
+    "fire_select": "tacz:fire_select",
+    "head_hit": "tacz:head_hit",
+    "flesh_hit": "tacz:flesh_hit",
+    "kill": "tacz:kill"
+  },
+  "player_animator_3rd": "tacz:rifle_default.player_animation"
+}

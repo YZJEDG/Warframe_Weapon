@@ -1,22 +1,92 @@
 {
   "grenade_fire": {
     "subtitle": "subtitles.torid_prototype.grenade_fire",
-    "sounds": [{"name": "torid_prototype:grenade_fire", "attenuation_distance": 32}]
+    "sounds": [
+      {
+        "name": "torid_prototype:grenade_fire",
+        "attenuation_distance": 32
+      }
+    ]
   },
   "incarnon_enter": {
     "subtitle": "subtitles.torid_prototype.incarnon_enter",
-    "sounds": [{"name": "torid_prototype:incarnon_enter", "attenuation_distance": 32}]
+    "sounds": [
+      {
+        "name": "torid_prototype:incarnon_enter",
+        "attenuation_distance": 32
+      }
+    ]
   },
   "incarnon_exit": {
     "subtitle": "subtitles.torid_prototype.incarnon_exit",
-    "sounds": [{"name": "torid_prototype:incarnon_exit", "attenuation_distance": 32}]
+    "sounds": [
+      {
+        "name": "torid_prototype:incarnon_exit",
+        "attenuation_distance": 32
+      }
+    ]
   },
   "beam_start": {
     "subtitle": "subtitles.torid_prototype.beam_start",
-    "sounds": [{"name": "torid_prototype:beam_start", "attenuation_distance": 32}]
+    "sounds": [
+      {
+        "name": "torid_prototype:beam_start",
+        "attenuation_distance": 32
+      }
+    ]
   },
   "beam_loop": {
     "subtitle": "subtitles.torid_prototype.beam_loop",
-    "sounds": [{"name": "torid_prototype:beam_loop", "attenuation_distance": 32}]
+    "sounds": [
+      {
+        "name": "torid_prototype:beam_loop",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "incarnon_ready": {
+    "subtitle": "subtitles.torid_prototype.incarnon_ready",
+    "sounds": [
+      {
+        "name": "torid_prototype:incarnon_ready",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boar_fire": {
+    "subtitle": "subtitles.torid_prototype.boar_fire",
+    "sounds": [
+      {
+        "name": "torid_prototype:boar_fire",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boar_reload": {
+    "subtitle": "subtitles.torid_prototype.boar_reload",
+    "sounds": [
+      {
+        "name": "torid_prototype:boar_reload",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boar_beam_start": {
+    "subtitle": "subtitles.torid_prototype.boar_beam_start",
+    "sounds": [
+      {
+        "name": "torid_prototype:boar_beam_start",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boar_beam_loop": {
+    "subtitle": "subtitles.torid_prototype.boar_beam_loop",
+    "sounds": [
+      {
+        "name": "torid_prototype:boar_beam_loop",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }

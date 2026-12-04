@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.boar_shotgun_barrage.name",
+  "tooltip": "torid.attachment.boar_shotgun_barrage.desc",
+  "display": "torid:boar_shotgun_barrage_display",
+  "data": "torid:boar_shotgun_barrage_data",
+  "type": "grip",
+  "sort": 3
+}

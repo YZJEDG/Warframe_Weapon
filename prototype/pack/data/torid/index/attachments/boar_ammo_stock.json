@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.boar_ammo_stock.name",
+  "tooltip": "torid.attachment.boar_ammo_stock.desc",
+  "display": "torid:boar_ammo_stock_display",
+  "data": "torid:boar_ammo_stock_data",
+  "type": "extended_mag",
+  "sort": 6
+}

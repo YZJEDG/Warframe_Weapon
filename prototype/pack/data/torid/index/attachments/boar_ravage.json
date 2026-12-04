@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.boar_ravage.name",
+  "tooltip": "torid.attachment.boar_ravage.desc",
+  "display": "torid:boar_ravage_display",
+  "data": "torid:boar_ravage_data",
+  "type": "scope",
+  "sort": 5
+}

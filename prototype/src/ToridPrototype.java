@@ -82,7 +82,7 @@ public final class ToridPrototype {
     private static final ResourceKey<DamageType> PIERCING_DAMAGE_TYPE = ResourceKey.m_135785_(
             Registries.f_268580_, new ResourceLocation(MOD_ID, "armor_piercing"));
     private static final int ENERGY_PER_CHARGE = 34;
-    private static final float BEAM_DAMAGE = 12.0F;
+    private static final float BEAM_DAMAGE = 35.0F;
     private static final double BEAM_RANGE = 60.0;
     private static final float BEAM_HIT_MARGIN = 0.3F;
     private static final double IMPACT_RADIUS = 1.0;
@@ -102,6 +102,7 @@ public final class ToridPrototype {
     public ToridPrototype(FMLJavaModLoadingContext context) {
         ToridSounds.SOUNDS.register(context.getModEventBus());
         ToridBeamPacket.register();
+        BoarBeamPacket.register();
     }
 
     @SubscribeEvent
@@ -393,13 +394,13 @@ public final class ToridPrototype {
         return segments;
     }
 
-    private static boolean canChainTo(LivingEntity shooter, LivingEntity target) {
+    static boolean canChainTo(LivingEntity shooter, LivingEntity target) {
         return target != shooter && target.m_6084_() && !target.m_5833_() && !shooter.m_7307_(target)
                 && (!(target instanceof ServerPlayer other) || !(shooter instanceof ServerPlayer player)
                     || player.m_7099_(other));
     }
 
-    private static DamageSource damageSource(ServerLevel level, ResourceKey<DamageType> type, Entity direct, Entity owner) {
+    static DamageSource damageSource(ServerLevel level, ResourceKey<DamageType> type, Entity direct, Entity owner) {
         var registry = level.m_9598_().m_175515_(Registries.f_268580_); // registryAccess, registryOrThrow
         return new DamageSource(registry.m_246971_(type), direct, owner);
     }
@@ -412,7 +413,7 @@ public final class ToridPrototype {
         }
     }
 
-    private static void sync(LivingEntity shooter) {
+    static void sync(LivingEntity shooter) {
         if (shooter instanceof ServerPlayer player) {
             player.f_36096_.m_38946_(); // containerMenu.broadcastChanges
         }
@@ -507,8 +508,12 @@ public final class ToridPrototype {
         spawnCloud(level, target.m_20182_(), shooter); // position
         if (isTorid(source) && !source.m_41784_().m_128425_(STORED_AMMO, 3)) {
             CompoundTag tag = source.m_41784_(); // getOrCreateTag
-            int charge = Math.min(MAX_CHARGE, Math.max(0, tag.m_128451_(CHARGE_TAG)) + 1);
+            int previous = Math.max(0, tag.m_128451_(CHARGE_TAG));
+            int charge = Math.min(MAX_CHARGE, previous + 1);
             tag.m_128405_(CHARGE_TAG, charge);
+            if (previous < MAX_CHARGE && charge == MAX_CHARGE) {
+                ToridSounds.playAt(shooter, ToridSounds.INCARNON_READY);
+            }
             if (shooter instanceof ServerPlayer player) {
                 player.f_36096_.m_38946_(); // containerMenu.broadcastChanges
                 player.m_5661_(Component.m_237110_("torid.prototype.charge", charge, MAX_CHARGE), true);

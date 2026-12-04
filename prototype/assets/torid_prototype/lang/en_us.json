@@ -3,5 +3,12 @@
   "subtitles.torid_prototype.incarnon_enter": "Torid enters Incarnon form",
   "subtitles.torid_prototype.incarnon_exit": "Torid exits Incarnon form",
   "subtitles.torid_prototype.beam_start": "Torid beam starts",
-  "subtitles.torid_prototype.beam_loop": "Torid beam sustains"
+  "subtitles.torid_prototype.beam_loop": "Torid beam sustains",
+  "subtitles.torid_prototype.incarnon_ready": "Incarnon charge ready",
+  "subtitles.torid_prototype.boar_fire": "Boar fires",
+  "subtitles.torid_prototype.boar_reload": "Boar reloads",
+  "subtitles.torid_prototype.boar_beam_start": "Boar heat beam starts",
+  "subtitles.torid_prototype.boar_beam_loop": "Boar heat beam hums",
+  "torid.prototype.boar.charge": "Boar charge %s/%s",
+  "torid.prototype.boar.energy": "Boar Incarnon energy %s/%s"
 }

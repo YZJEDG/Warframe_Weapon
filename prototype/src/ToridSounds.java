@@ -18,6 +18,12 @@ final class ToridSounds {
     static final RegistryObject<SoundEvent> BEAM_START = register("beam_start");
     static final RegistryObject<SoundEvent> BEAM_LOOP = register("beam_loop");
 
+    static final RegistryObject<SoundEvent> INCARNON_READY = register("incarnon_ready");
+    static final RegistryObject<SoundEvent> BOAR_FIRE = register("boar_fire");
+    static final RegistryObject<SoundEvent> BOAR_RELOAD = register("boar_reload");
+    static final RegistryObject<SoundEvent> BOAR_BEAM_START = register("boar_beam_start");
+    static final RegistryObject<SoundEvent> BOAR_BEAM_LOOP = register("boar_beam_loop");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.m_262856_(
                 new ResourceLocation(ToridPrototype.MOD_ID, name), 32.0F)); // createFixedRangeEvent

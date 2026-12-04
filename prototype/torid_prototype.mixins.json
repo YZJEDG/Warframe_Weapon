@@ -3,11 +3,12 @@
   "minVersion": "0.8.5",
   "package": "torid.prototype.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["ToridMagazineRefitMixin", "ToridScopeCompatibilityMixin"],
+  "mixins": ["ToridMagazineRefitMixin", "ToridScopeCompatibilityMixin",
+    "BoarShotGroupMixin", "BoarShootIntervalMixin"],
   "client": [
     "ToridMuzzleMixin", "ToridThirdPersonMuzzleMixin", "ToridGrenadeMixin",
     "ToridExternalGunAppearanceMixin", "ToridGunItemDisplayMixin", "ToridAmmoHudMixin",
-    "ToridBeamRecoilMixin"
+    "ToridBeamRecoilMixin", "BoarAnimationContextMixin", "BoarShootKeyAccessor"
   ],
   "injectors": {"defaultRequire": 1}
 }

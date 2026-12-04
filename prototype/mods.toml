@@ -4,8 +4,8 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="torid_prototype"
-version="0.4.4"
-displayName="Torid Gameplay Prototype"
+version="0.6.1"
+displayName="Warframe_Gunpack"
 
 [[dependencies.torid_prototype]]
 modId="minecraft"

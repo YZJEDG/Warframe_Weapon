@@ -1,0 +1,8 @@
+{
+  "name": "torid.gun.boar_incarnon.name",
+  "display": "torid:boar_incarnon_display",
+  "data": "torid:boar_incarnon_data",
+  "tooltip": "torid.gun.boar_incarnon.desc",
+  "type": "shotgun",
+  "sort": 1010
+}

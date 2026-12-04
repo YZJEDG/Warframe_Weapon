@@ -9,8 +9,8 @@ import subprocess
 import tempfile
 import zipfile
 
-MOD_VERSION = "0.4.4"
-PACK_VERSION = "0.4.4"
+MOD_VERSION = "0.6.1"
+PACK_VERSION = "0.6.1"
 
 def build_mod(args, source, output):
     libraries = [
@@ -39,7 +39,7 @@ def build_mod(args, source, output):
              "-cp", os.pathsep.join(map(str, classpath)), "-d", classes, *sorted((source / "src").rglob("*.java"))],
             check=True,
         )
-        with zipfile.ZipFile(output / f"torid-prototype-{MOD_VERSION}.jar", "w", zipfile.ZIP_DEFLATED) as archive:
+        with zipfile.ZipFile(output / f"Warframe_Gunpack-{MOD_VERSION}.jar", "w", zipfile.ZIP_DEFLATED) as archive:
             archive.write(source / "mods.toml", "META-INF/mods.toml")
             archive.write(source / "pack.mcmeta", "pack.mcmeta")
             archive.write(source / "torid_prototype.mixins.json", "torid_prototype.mixins.json")
@@ -60,7 +60,7 @@ def build_gunpack(pack, extra, output):
     data.update(ammo_amount=5, rpm=150, fire_mode=["semi", "auto"],
                 fire_mode_adjust={"auto": {"rpm": 330}}, allow_ammo_unload=False,
                 force_aim_exit_on_reload=True)
-    data.update(ammo="torid:infested_spore", script="torid:torid_multishot",
+    data.update(ammo="torid:primary_ammo", script="torid:torid_multishot",
                 extended_mag_ammo_amount=[data["ammo_amount"] * 3 // 2, data["ammo_amount"], data["ammo_amount"]],
                 allow_attachment_types=["stock", "muzzle", "grip", "laser", "scope", "extended_mag"])
     data["bullet"].update(damage=15, speed=48, gravity=0.1427, friction=0.015, life=3, pierce=1,
@@ -80,7 +80,10 @@ def build_gunpack(pack, extra, output):
             {"time": 0.23, "value": [0, 0]},
         ],
     }
-    overrides = {data_path: data}
+    meta_path = "gunpack.meta.json"
+    meta = json.loads((pack / meta_path).read_bytes())
+    meta["name"] = "Warframe_Gunpack"
+    overrides = {data_path: data, meta_path: meta}
     display_path = "assets/torid/display/guns/torid_incarnon_display.json"
     display = json.loads((pack / display_path).read_bytes())
     extra_resources = {"assets/torid/display/guns/torid_base_external.json": display}
@@ -135,35 +138,58 @@ def build_gunpack(pack, extra, output):
     action_file = json.loads((extra / action_path).read_bytes())
     action_file["animations"]["inspect_empty"] = action_file["animations"]["inspect"]
     extra_resources[action_path] = action_file
-    for locale, tooltip, charge in [
-        ("zh_cn", "玩法原型 · 按快慢机键切换形态", "灵化充能 %s/%s"),
-        ("en_us", "Gameplay prototype · Use fire select to transform", "Incarnon charge %s/%s"),
+    for locale, charge in [
+        ("zh_cn", "灵化充能 %s/%s"),
+        ("en_us", "Incarnon charge %s/%s"),
     ]:
         path = f"assets/torid/lang/{locale}.json"
         language = json.loads((pack / path).read_bytes())
-        language["torid.gun.torid_incarnon.name"] = "灵化托里德" if locale == "zh_cn" else "Incarnon Torid"
-        language["torid.gun.torid_incarnon.desc"] = tooltip
         language.update(json.loads((extra / path).read_bytes()))
         language["torid.prototype.charge"] = charge
         language["torid.prototype.base_form"] = "普通形态" if locale == "zh_cn" else "Base form"
         language["torid.prototype.incarnon_form"] = "灵化形态" if locale == "zh_cn" else "Incarnon form"
         overrides[path] = language
 
-    with zipfile.ZipFile(output / f"ToridPack-Gameplay-{PACK_VERSION}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(pack.rglob("*")):
-            if not path.is_file():
-                continue
-            name = path.relative_to(pack).as_posix()
-            if name in overrides:
-                archive.writestr(name, json.dumps(overrides[name], ensure_ascii=False, indent=2) + "\n")
+    boar_display_path = "assets/torid/display/guns/boar_incarnon_display.json"
+    if (extra / boar_display_path).is_file():
+        boar_display = json.loads((extra / boar_display_path).read_bytes())
+        boar_geometry = json.loads((pack / "assets/torid/geo_models/gun/boar_incarnon_geo.json").read_bytes())
+        boar_model = boar_geometry["minecraft:geometry"][0]
+        boar_model["description"]["identifier"] = "geometry.boar_base_external"
+        hidden = {"incarnon_shell"}
+        for bone in boar_model["bones"]:
+            if bone.get("parent") in hidden:
+                hidden.add(bone["name"])
+            if bone["name"] in hidden:
+                bone.pop("cubes", None)
+        extra_resources["assets/torid/geo_models/gun/boar_base_external.json"] = boar_geometry
+        extra_resources["assets/torid/display/guns/boar_base_external.json"] = {
+            **boar_display, "model": "torid:gun/boar_base_external",
+        }
+
+    entries = {path.relative_to(pack).as_posix(): path for path in sorted(pack.rglob("*")) if path.is_file()}
+    for path in sorted(extra.rglob("*")):
+        if not path.is_file():
+            continue
+        name = path.relative_to(extra).as_posix()
+        if name in overrides or name == action_path:
+            continue
+        if name in entries or name in extra_resources:
+            raise ValueError(f"Unexpected gun pack entry collision: {name}")
+        entries[name] = path
+    for name, resource in overrides.items():
+        entries[name] = resource
+    for name, resource in extra_resources.items():
+        if name in entries:
+            raise ValueError(f"Generated gun pack entry already exists: {name}")
+        entries[name] = resource
+
+    with zipfile.ZipFile(output / f"Warframe_Gunpack-{PACK_VERSION}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, entry in sorted(entries.items()):
+            if isinstance(entry, Path):
+                archive.write(entry, name)
             else:
-                archive.write(path, name)
-        for path in sorted(extra.rglob("*")):
-            name = path.relative_to(extra).as_posix()
-            if path.is_file() and name not in extra_resources and name not in overrides:
-                archive.write(path, name)
-        for name, resource in extra_resources.items():
-            archive.writestr(name, json.dumps(resource, ensure_ascii=False, indent=2) + "\n")
+                archive.writestr(name, json.dumps(entry, ensure_ascii=False, indent=2) + "\n")
 
 
 def main():

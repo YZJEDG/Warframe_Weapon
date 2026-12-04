@@ -1,0 +1,9 @@
+{
+  "slot": "torid:ammo/slot/boar_shell",
+  "tracer_color": "#FFD873",
+  "particle": {
+    "name": "minecraft:flame",
+    "life_time": 4,
+    "count": 4
+  }
+}

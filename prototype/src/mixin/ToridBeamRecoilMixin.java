@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import torid.prototype.BoarPrototype;
 import torid.prototype.ToridPrototype;
 
 @Mixin(value = CameraSetupEvent.class, remap = false)
@@ -16,7 +17,8 @@ public abstract class ToridBeamRecoilMixin {
     private static void toridSkipBeamRecoil(GunFireEvent event, CallbackInfo callback) {
         ItemStack stack = event.getGunItemStack();
         if (event.getShooter() == Minecraft.m_91087_().f_91074_
-                && ToridPrototype.isTorid(stack) && ToridPrototype.isIncarnon(stack)) {
+                && (BoarPrototype.isIncarnon(stack)
+                    || (ToridPrototype.isTorid(stack) && ToridPrototype.isIncarnon(stack)))) {
             CameraSetupEvent.resetTimestamp();
             callback.cancel();
         }

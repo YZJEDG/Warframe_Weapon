@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.boar_point_blank.name",
+  "tooltip": "torid.attachment.boar_point_blank.desc",
+  "display": "torid:boar_point_blank_display",
+  "data": "torid:boar_point_blank_data",
+  "type": "stock",
+  "sort": 1
+}

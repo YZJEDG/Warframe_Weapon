@@ -1,0 +1,135 @@
+{
+  "ammo": "torid:primary_ammo",
+  "ammo_amount": 20,
+  "extended_mag_ammo_amount": [
+    32,
+    32,
+    32
+  ],
+  "bolt": "open_bolt",
+  "rpm": 280,
+  "bullet": {
+    "life": 0.45,
+    "bullet_amount": 8,
+    "damage": 18.0,
+    "tracer_count_interval": 0,
+    "extra_damage": {
+      "armor_ignore": 0.35,
+      "head_shot_multiplier": 1.65,
+      "damage_adjust": [
+        {
+          "distance": 12,
+          "damage": 18.0
+        },
+        {
+          "distance": 24,
+          "damage": 12.0
+        },
+        {
+          "distance": "infinite",
+          "damage": 6.0
+        }
+      ]
+    },
+    "speed": 180,
+    "gravity": 0.02,
+    "knockback": 0.15,
+    "friction": 0.04,
+    "ignite": false,
+    "pierce": 1
+  },
+  "reload": {
+    "type": "magazine",
+    "feed": {
+      "empty": 1.58,
+      "tactical": 1.42
+    },
+    "cooldown": {
+      "empty": 2.35,
+      "tactical": 2.1
+    }
+  },
+  "draw_time": 0.45,
+  "put_away_time": 0.35,
+  "aim_time": 0.22,
+  "sprint_time": 0.2,
+  "weight": 4.2,
+  "movement_speed": {
+    "base": 0.0,
+    "aim": -0.15,
+    "reload": -0.1
+  },
+  "fire_mode": [
+    "auto"
+  ],
+  "recoil": {
+    "pitch": [
+      {
+        "time": 0,
+        "value": [
+          1.4,
+          1.8
+        ]
+      },
+      {
+        "time": 0.12,
+        "value": [
+          0.9,
+          1.2
+        ]
+      },
+      {
+        "time": 0.28,
+        "value": [
+          -0.2,
+          -0.1
+        ]
+      },
+      {
+        "time": 0.45,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ],
+    "yaw": [
+      {
+        "time": 0,
+        "value": [
+          -0.45,
+          0.45
+        ]
+      },
+      {
+        "time": 0.18,
+        "value": [
+          -0.15,
+          0.15
+        ]
+      },
+      {
+        "time": 0.35,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "inaccuracy": {
+    "stand": 4.2,
+    "move": 5.4,
+    "sneak": 3.4,
+    "lie": 2.8,
+    "aim": 2.6
+  },
+  "allow_attachment_types": [
+    "stock",
+    "muzzle",
+    "grip",
+    "laser",
+    "scope",
+    "extended_mag"
+  ]
+}

@@ -3,5 +3,12 @@
   "subtitles.torid_prototype.incarnon_enter": "托里德进入灵化",
   "subtitles.torid_prototype.incarnon_exit": "托里德退出灵化",
   "subtitles.torid_prototype.beam_start": "托里德光束启动",
-  "subtitles.torid_prototype.beam_loop": "托里德光束持续"
+  "subtitles.torid_prototype.beam_loop": "托里德光束持续",
+  "subtitles.torid_prototype.incarnon_ready": "灵化充能完毕",
+  "subtitles.torid_prototype.boar_fire": "野猪开火",
+  "subtitles.torid_prototype.boar_reload": "野猪换弹",
+  "subtitles.torid_prototype.boar_beam_start": "野猪热束启动",
+  "subtitles.torid_prototype.boar_beam_loop": "野猪热束持续",
+  "torid.prototype.boar.charge": "野猪充能 %s/%s",
+  "torid.prototype.boar.energy": "野猪灵化能量 %s/%s"
 }

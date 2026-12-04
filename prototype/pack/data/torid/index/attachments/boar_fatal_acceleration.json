@@ -1,0 +1,8 @@
+{
+  "name": "torid.attachment.boar_fatal_acceleration.name",
+  "tooltip": "torid.attachment.boar_fatal_acceleration.desc",
+  "display": "torid:boar_fatal_acceleration_display",
+  "data": "torid:boar_fatal_acceleration_data",
+  "type": "laser",
+  "sort": 4
+}

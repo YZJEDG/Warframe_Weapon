@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import torid.prototype.BoarPrototype;
 import torid.prototype.ToridPrototype;
 
 @Mixin(value = AbstractGunItem.class, remap = false)
@@ -15,6 +16,9 @@ public abstract class ToridMagazineRefitMixin {
     private void toridRefundBaseMagazine(Player player, ItemStack stack, CallbackInfo callback) {
         if (ToridPrototype.isIncarnon(stack)) {
             ToridPrototype.refundStoredMagazine(player, stack, (AbstractGunItem) (Object) this);
+            callback.cancel();
+        } else if (BoarPrototype.isIncarnon(stack)) {
+            BoarPrototype.refundStoredMagazine(player, stack, (AbstractGunItem) (Object) this);
             callback.cancel();
         }
     }
