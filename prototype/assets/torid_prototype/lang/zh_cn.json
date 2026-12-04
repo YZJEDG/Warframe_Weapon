@@ -1,4 +1,6 @@
 {
+  "torid.prototype.trumna.charge": "灭杀者充能 %s/%s",
+  "torid.prototype.trumna.ready": "灭杀者充能 %s/%s · 副射击就绪",
   "subtitles.torid_prototype.grenade_fire": "托里德发射榴弹",
   "subtitles.torid_prototype.incarnon_enter": "托里德进入灵化",
   "subtitles.torid_prototype.incarnon_exit": "托里德退出灵化",

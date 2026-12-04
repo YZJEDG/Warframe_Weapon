@@ -1,4 +1,6 @@
 {
+  "torid.prototype.trumna.charge": "Trumna charge %s/%s",
+  "torid.prototype.trumna.ready": "Trumna charge %s/%s · Alt-fire ready",
   "subtitles.torid_prototype.grenade_fire": "Torid launches grenade",
   "subtitles.torid_prototype.incarnon_enter": "Torid enters Incarnon form",
   "subtitles.torid_prototype.incarnon_exit": "Torid exits Incarnon form",

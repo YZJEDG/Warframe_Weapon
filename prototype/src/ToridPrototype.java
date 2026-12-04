@@ -16,6 +16,8 @@ import com.tacz.guns.api.item.gun.FireMode;
 import com.tacz.guns.config.util.HeadShotAABBConfigRead;
 import com.tacz.guns.entity.EntityKineticBullet;
 import com.tacz.guns.item.ModernKineticGunScriptAPI;
+import com.tacz.guns.network.NetworkHandler;
+import com.tacz.guns.network.message.ClientMessagePlayerFireSelect;
 import com.tacz.guns.resource.modifier.AttachmentPropertyManager;
 import com.tacz.guns.resource.pojo.data.attachment.Modifier;
 import net.minecraft.core.registries.Registries;
@@ -103,6 +105,7 @@ public final class ToridPrototype {
         ToridSounds.SOUNDS.register(context.getModEventBus());
         ToridBeamPacket.register();
         BoarBeamPacket.register();
+        BoarBeamPacket.registerTrumna();
     }
 
     @SubscribeEvent
@@ -131,6 +134,8 @@ public final class ToridPrototype {
             return;
         }
         if (event.getLogicalSide() != LogicalSide.SERVER) {
+            event.setCanceled(true);
+            NetworkHandler.CHANNEL.sendToServer(new ClientMessagePlayerFireSelect());
             return;
         }
 

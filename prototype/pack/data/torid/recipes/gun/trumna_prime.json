@@ -1,0 +1,58 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "minecraft:netherite_ingot"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:gold_block"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:diamond"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 32
+    },
+    {
+      "item": {
+        "item": "minecraft:blaze_rod"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "item": "minecraft:tnt"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:prismarine_crystals"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "item": "minecraft:ender_eye"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "torid:trumna_prime",
+    "count": 1
+  }
+}

@@ -23,6 +23,10 @@ final class ToridSounds {
     static final RegistryObject<SoundEvent> BOAR_RELOAD = register("boar_reload");
     static final RegistryObject<SoundEvent> BOAR_BEAM_START = register("boar_beam_start");
     static final RegistryObject<SoundEvent> BOAR_BEAM_LOOP = register("boar_beam_loop");
+    static final RegistryObject<SoundEvent> TRUMNA_PRIMARY_SHOT = register("trumna_primary_shot");
+    static final RegistryObject<SoundEvent> TRUMNA_RELOAD = register("trumna_reload");
+    static final RegistryObject<SoundEvent> TRUMNA_ALT_FIRE = register("trumna_alt_fire");
+    static final RegistryObject<SoundEvent> TRUMNA_ALT_EXPLODE = register("trumna_alt_explode");
 
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.m_262856_(

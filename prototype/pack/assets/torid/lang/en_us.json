@@ -1,4 +1,7 @@
 {
+  "torid.gun.trumna_prime.name": "Trumna Prime",
+  "torid.prototype.trumna.charge": "Trumna charge %s/%s",
+  "torid.prototype.trumna.ready": "Trumna charge %s/%s · Alt-fire ready",
   "torid.ammo.infested_spore.name": "Infested Spore",
   "torid.attachment.serration.name": "Serration",
   "torid.attachment.serration.desc": "Base damage +165%%",

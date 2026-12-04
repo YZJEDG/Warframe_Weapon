@@ -17,7 +17,7 @@ import java.util.List;
 
 record BoarBeamPacket(int shooter, Vec3 start, Vec3 center, List<Vec3> targets,
                       List<ToridBeamPacket.Segment> chains, boolean blocked) {
-    private static final String PROTOCOL = "2";
+    private static final String PROTOCOL = "3";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ToridPrototype.MOD_ID, "boar"), () -> PROTOCOL,
             PROTOCOL::equals, PROTOCOL::equals);
@@ -37,6 +37,14 @@ record BoarBeamPacket(int shooter, Vec3 start, Vec3 center, List<Vec3> targets,
                 .consumerMainThread((message, context) ->
                         BoarPrototype.select(context.get().getSender(), message.slot(), message.expected()))
                 .add();
+    }
+
+    static void registerTrumna() {
+        TrumnaPacket.register(CHANNEL);
+    }
+
+    static void fireTrumna(int slot) {
+        CHANNEL.sendToServer(new TrumnaPacket(slot));
     }
 
     static void select(int slot, boolean expected) {

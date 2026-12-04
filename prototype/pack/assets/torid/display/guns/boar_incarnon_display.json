@@ -60,6 +60,8 @@
     "shoot_3p": "torid_prototype:boar_fire",
     "reload_empty": "torid_prototype:boar_reload",
     "reload_tactical": "torid_prototype:boar_reload",
+    "draw": "tacz:aa12/aa12_draw",
+    "put_away": "tacz:aa12/aa12_put_away",
     "dry_fire": "tacz:dry_fire",
     "fire_select": "tacz:fire_select",
     "head_hit": "tacz:head_hit",

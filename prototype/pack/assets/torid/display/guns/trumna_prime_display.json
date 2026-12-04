@@ -1,0 +1,29 @@
+{
+  "model": "torid:gun/trumna_prime_geo",
+  "texture": "torid:gun/uv/trumna_prime",
+  "slot": "torid:gun/slot/trumna_prime",
+  "hud": "torid:gun/hud/trumna_prime",
+  "animation": "torid:trumna_prime",
+  "state_machine": "torid:trumna_prime",
+  "use_default_animation": "rifle",
+  "model_fov": 70,
+  "zoom_model_fov": 64,
+  "iron_zoom": 1.15,
+  "muzzle_flash": {
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.9
+  },
+  "sounds": {
+    "shoot": "torid_prototype:trumna_primary_shot",
+    "shoot_3p": "torid_prototype:trumna_primary_shot",
+    "reload_empty": "torid_prototype:trumna_reload",
+    "reload_tactical": "torid_prototype:trumna_reload",
+    "draw": "tacz:m249/m249_draw",
+    "put_away": "tacz:m249/m249_put_away",
+    "dry_fire": "tacz:dry_fire",
+    "head_hit": "tacz:head_hit",
+    "flesh_hit": "tacz:flesh_hit",
+    "kill": "tacz:kill"
+  },
+  "player_animator_3rd": "tacz:rifle_default.player_animation"
+}

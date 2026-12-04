@@ -13,4 +13,8 @@ public abstract class BoarAnimationContextMixin {
     public boolean isBoarIncarnon() {
         return currentGunItem != null && BoarPrototype.isIncarnon(currentGunItem);
     }
+
+    public int getTrumnaAltFireSeq() {
+        return torid.prototype.TrumnaHud.altFireSeq();
+    }
 }

@@ -9,8 +9,8 @@ import subprocess
 import tempfile
 import zipfile
 
-MOD_VERSION = "0.6.1"
-PACK_VERSION = "0.6.1"
+MOD_VERSION = "0.7.1"
+PACK_VERSION = "0.7.1"
 
 def build_mod(args, source, output):
     libraries = [
@@ -59,7 +59,7 @@ def build_gunpack(pack, extra, output):
     data = json.loads((pack / data_path).read_bytes())
     data.update(ammo_amount=5, rpm=150, fire_mode=["semi", "auto"],
                 fire_mode_adjust={"auto": {"rpm": 330}}, allow_ammo_unload=False,
-                force_aim_exit_on_reload=True)
+                force_aim_exit_on_reload=True, draw_time=0.45, put_away_time=0.43)
     data.update(ammo="torid:primary_ammo", script="torid:torid_multishot",
                 extended_mag_ammo_amount=[data["ammo_amount"] * 3 // 2, data["ammo_amount"], data["ammo_amount"]],
                 allow_attachment_types=["stock", "muzzle", "grip", "laser", "scope", "extended_mag"])
@@ -89,7 +89,13 @@ def build_gunpack(pack, extra, output):
     extra_resources = {"assets/torid/display/guns/torid_base_external.json": display}
     overrides[display_path] = {
         **display, "animation": "torid:torid_forms", "state_machine": "torid:torid_forms",
+        "use_default_animation": "rifle",
         "model": "torid:gun/torid_incarnon_shell_geo", "texture": "torid:gun/uv/torid_incarnon_shell",
+        "sounds": {
+            **display.get("sounds", {}),
+            "draw": "tacz:m4a1/m4a1_draw",
+            "put_away": "tacz:m4a1/m4a1_put_away",
+        },
     }
     geometry_path = "assets/torid/geo_models/gun/torid_incarnon_geo.json"
     geometry = json.loads((pack / geometry_path).read_bytes())

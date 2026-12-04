@@ -1,4 +1,7 @@
 {
+  "torid.gun.trumna_prime.name": "灭杀者 Prime",
+  "torid.prototype.trumna.charge": "灭杀者充能 %s/%s",
+  "torid.prototype.trumna.ready": "灭杀者充能 %s/%s · 副射击就绪",
   "torid.ammo.infested_spore.name": "异化孢子",
   "torid.attachment.serration.name": "膛线",
   "torid.attachment.serration.desc": "基础伤害 +165%%",

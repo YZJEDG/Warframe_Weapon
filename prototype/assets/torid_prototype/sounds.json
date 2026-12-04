@@ -88,5 +88,41 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "trumna_primary_shot": {
+    "subtitle": "subtitles.torid_prototype.trumna_primary_shot",
+    "sounds": [
+      {
+        "name": "torid_prototype:trumna_primary_shot",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "trumna_reload": {
+    "subtitle": "subtitles.torid_prototype.trumna_reload",
+    "sounds": [
+      {
+        "name": "torid_prototype:trumna_reload",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "trumna_alt_fire": {
+    "subtitle": "subtitles.torid_prototype.trumna_alt_fire",
+    "sounds": [
+      {
+        "name": "torid_prototype:trumna_alt_fire",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "trumna_alt_explode": {
+    "subtitle": "subtitles.torid_prototype.trumna_alt_explode",
+    "sounds": [
+      {
+        "name": "torid_prototype:trumna_alt_explode",
+        "attenuation_distance": 64
+      }
+    ]
   }
 }

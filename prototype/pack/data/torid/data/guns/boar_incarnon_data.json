@@ -49,8 +49,8 @@
       "tactical": 2.1
     }
   },
-  "draw_time": 0.45,
-  "put_away_time": 0.35,
+  "draw_time": 0.55,
+  "put_away_time": 0.45,
   "aim_time": 0.22,
   "sprint_time": 0.2,
   "weight": 4.2,
